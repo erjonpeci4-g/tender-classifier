@@ -1,0 +1,22 @@
+{
+  "rows": 500,
+  "baseline": {
+    "accuracy": 0.636,
+    "macro_f1": 0.5604,
+    "cpu_ms": 2.17
+  },
+  "xlmr": {
+    "accuracy": 0.646,
+    "macro_f1": 0.5671,
+    "cpu_ms": 103.5
+  },
+  "blend": {
+    "accuracy": 0.66,
+    "macro_f1": 0.5891,
+    "cpu_ms": 78.54
+  },
+  "llm": {
+    "accuracy": 0.476,
+    "macro_f1": 0.3205
+  }
+}

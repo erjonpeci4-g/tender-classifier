@@ -1,0 +1,31 @@
+                                             precision    recall  f1-score   support
+
+01 Bujqësore, hortikulture, gjuetie dhe pro       0.82      0.53      0.64        17
+   02 Produkte të Pylltarisë dhe për prerje       0.56      0.82      0.67        11
+             15 Produkte ushqimore dhe pije       0.76      0.76      0.76        17
+            17 Tekstil dhe artikuj tekstili       0.91      0.67      0.77        15
+                     18 Veshje dhe aksesorë       0.81      0.77      0.79        22
+20 Druri, prodhime druri, produkte tape, xu       0.75      0.25      0.38        12
+21 Lloje të ndryshme të pulpës, letrës dhe        0.25      0.14      0.18         7
+22 Llojet e ndryshme të shtypjes dhe artiku       0.56      0.48      0.51        21
+24 Kimike, produkte kimike dhe fibra të bër       0.70      0.58      0.63        45
+   25 Gome, plastike dhe produkte të filmit       0.60      0.43      0.50        21
+      28 Prodhimet dhe materiale te sajuara       0.45      0.52      0.48        85
+29 Makineri, pajisje, aparate dhe produkte        0.49      0.57      0.53        88
+30 Furnizime dhe pajisje për zyra dhe makin       0.60      0.67      0.64        95
+31 Makineri elektrike, aparat, pajisje dhe        0.52      0.54      0.53        83
+32 Radio, televizion, komunikim, telekomuni       0.73      0.35      0.47        23
+33 Pajisje mjekësore dhe laboratorike, paji       0.80      0.75      0.78        88
+34 Pjese te automjeteve motorike, rimorkiov       0.43      0.58      0.49        33
+36 Mallra, mobile, zejtari, produkte me qël       0.58      0.44      0.50        43
+                           45 Pune ndërtimi       0.85      0.91      0.88       328
+50 Shërbime riparimi, mirëmbajtjeje dhe ins       0.48      0.32      0.39        50
+60 Shërbimet e transportit tokësor dhe tran       0.93      0.82      0.88        34
+    66 Shërbimet e ndërmjetësimit financiar       0.85      1.00      0.92        17
+    72 Shërbime kompjuterike dhe të lidhura       0.58      0.58      0.58        12
+73 Shërbime kërkimore dhe zhvilluese dhe sh       0.75      0.71      0.73        17
+74 Arkitektonike, inxhinieri, ndërtim, ligj       0.59      0.63      0.61        54
+
+                                   accuracy                           0.68      1238
+                                  macro avg       0.65      0.59      0.61      1238
+                               weighted avg       0.68      0.68      0.67      1238

@@ -1,0 +1,20 @@
+prepare:
+  test_from: '2025-01-01'   # train on older tenders, test on newer ones (like real use)
+  val_share: 0.1
+  min_per_class: 60         # CPV divisions with fewer training examples are left out
+  drop: ['93']              # 93 = "various services", a catch-all, not a real category
+baseline:
+  C: 10
+  max_features: 200000
+train:
+  base_model: FacebookAI/xlm-roberta-base
+  max_len: 64
+  batch: 32
+  lr: 5.0e-5
+  epochs: 15
+  seed: 42
+llm:
+  model: gemma3:4b
+  sample: 500
+blend:
+  weights: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]  # XLM-R's share, picked on validation

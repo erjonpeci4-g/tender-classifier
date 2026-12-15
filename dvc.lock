@@ -1,0 +1,221 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/labels.jsonl
+      hash: md5
+      md5: 078ee16f88d50e9e808e6b4d37f9ac1d
+      size: 3730803
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    - path: src/prepare.py
+      hash: md5
+      md5: f4b2825f711f77a5ae96ef7e1dcdb826
+      size: 2355
+    params:
+      params.yaml:
+        prepare:
+          test_from: '2025-01-01'
+          val_share: 0.1
+          min_per_class: 60
+          drop:
+          - '93'
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+  baseline:
+    cmd: python src/baseline.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+    - path: src/baseline.py
+      hash: md5
+      md5: 497b5eed6ecd1366a1323a22fd12706a
+      size: 1759
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    params:
+      params.yaml:
+        baseline:
+          C: 10
+          max_features: 200000
+    outs:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: f762c25690a0f7401955235e96a83de9
+      size: 197
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    - path: src/train.py
+      hash: md5
+      md5: 5027d4fd80fdf9553b3a7ab95dfcb0e7
+      size: 4127
+    params:
+      params.yaml:
+        train:
+          base_model: FacebookAI/xlm-roberta-base
+          max_len: 64
+          batch: 32
+          lr: 5e-05
+          epochs: 15
+          seed: 42
+    outs:
+    - path: metrics/xlmr.json
+      hash: md5
+      md5: 8365122b30c9195819d7e976a3459bff
+      size: 197
+    - path: models/xlmr
+      hash: md5
+      md5: 5efd490d4e5549f63deb81c16478d365.dir
+      size: 1129381293
+      nfiles: 5
+  llm:
+    cmd: python src/llm_eval.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    - path: src/llm_eval.py
+      hash: md5
+      md5: 4a8f004d3fbd827900b4a0f1a19945f4
+      size: 2223
+    params:
+      params.yaml:
+        llm:
+          model: gemma3:4b
+          sample: 500
+    outs:
+    - path: metrics/llm.json
+      hash: md5
+      md5: 98ae6977c1c4837f805abfd46e2c6845
+      size: 171
+  compare:
+    cmd: python src/compare.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+    - path: metrics/llm.json
+      hash: md5
+      md5: 98ae6977c1c4837f805abfd46e2c6845
+      size: 171
+    - path: models/blend
+      hash: md5
+      md5: a2cf77d21ba7edb97a92a6f87a866871.dir
+      size: 30783057
+      nfiles: 2
+    - path: models/xlmr
+      hash: md5
+      md5: 5efd490d4e5549f63deb81c16478d365.dir
+      size: 1129381293
+      nfiles: 5
+    - path: src/blended.py
+      hash: md5
+      md5: db2f1ce6ba2c64e0bf00efa72e0cd950
+      size: 1755
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    - path: src/compare.py
+      hash: md5
+      md5: 53afd38dd959b8e85618180c0217ab91
+      size: 1332
+    params:
+      params.yaml:
+        llm:
+          model: gemma3:4b
+          sample: 500
+        train.max_len: 64
+    outs:
+    - path: metrics/compare.json
+      hash: md5
+      md5: beba2d1e871f11b977835fe406561d39
+      size: 357
+  blend:
+    cmd: python src/blend.py
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: b2548706e152ae32dbe53a311adb5108.dir
+      size: 4090065
+      nfiles: 5
+    - path: models/xlmr
+      hash: md5
+      md5: 5efd490d4e5549f63deb81c16478d365.dir
+      size: 1129381293
+      nfiles: 5
+    - path: src/baseline.py
+      hash: md5
+      md5: 497b5eed6ecd1366a1323a22fd12706a
+      size: 1759
+    - path: src/blend.py
+      hash: md5
+      md5: a7150d880f8fddd81ff4a7238d459ee1
+      size: 3419
+    - path: src/blended.py
+      hash: md5
+      md5: db2f1ce6ba2c64e0bf00efa72e0cd950
+      size: 1755
+    - path: src/common.py
+      hash: md5
+      md5: f1025a1444029ce2bfc0f78f36550cc1
+      size: 927
+    params:
+      params.yaml:
+        baseline:
+          C: 10
+          max_features: 200000
+        blend:
+          weights:
+          - 0
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.4
+          - 0.5
+          - 0.6
+          - 0.7
+          - 0.8
+          - 0.9
+          - 1
+        train.max_len: 64
+    outs:
+    - path: metrics/blend.json
+      hash: md5
+      md5: 627d3e0eca19d1f69fdc3b3ab44fc51c
+      size: 1035
+    - path: models/blend
+      hash: md5
+      md5: a2cf77d21ba7edb97a92a6f87a866871.dir
+      size: 30783057
+      nfiles: 2

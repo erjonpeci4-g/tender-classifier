@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+mlruns/
+mlflow.db
+mlartifacts/
+models/
+/data/raw/fetch.log
+repro.log
+data/served.jsonl
+llm.log
+serve.log

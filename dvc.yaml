@@ -1,0 +1,33 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps: [src/prepare.py, src/common.py, data/raw/labels.jsonl]
+    params: [prepare]
+    outs: [data/prepared]
+  baseline:
+    cmd: python src/baseline.py
+    deps: [src/baseline.py, src/common.py, data/prepared]
+    params: [baseline]
+    metrics: [metrics/baseline.json: {cache: false}]
+  train:
+    cmd: python src/train.py
+    deps: [src/train.py, src/common.py, data/prepared]
+    params: [train]
+    outs: [models/xlmr]
+    metrics: [metrics/xlmr.json: {cache: false}]
+  blend:
+    cmd: python src/blend.py
+    deps: [src/blend.py, src/blended.py, src/baseline.py, src/common.py, data/prepared, models/xlmr]
+    params: [baseline, blend, train.max_len]
+    outs: [models/blend]
+    metrics: [metrics/blend.json: {cache: false}]
+  llm:
+    cmd: python src/llm_eval.py
+    deps: [src/llm_eval.py, src/common.py, data/prepared]
+    params: [llm]
+    metrics: [metrics/llm.json: {cache: false}]
+  compare:
+    cmd: python src/compare.py
+    deps: [src/compare.py, src/blended.py, src/common.py, data/prepared, models/xlmr, models/blend, metrics/llm.json]
+    params: [llm, train.max_len]
+    metrics: [metrics/compare.json: {cache: false}]

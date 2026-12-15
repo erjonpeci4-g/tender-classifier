@@ -1,0 +1,9 @@
+{
+  "model": "XLM-RoBERTa base, fine-tuned",
+  "accuracy": 0.6591,
+  "macro_f1": 0.5918,
+  "ms_per_tender": 33.14,
+  "train_seconds": 3850,
+  "test_rows": 1238,
+  "cost_per_1000_usd": 0
+}
