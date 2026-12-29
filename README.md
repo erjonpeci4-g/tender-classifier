@@ -57,6 +57,23 @@ open procurement data ──> 12,000 tenders ──> CPV code from each notice p
 - **DVC** runs the steps and records which data, code and settings made each result. **MLflow** logs every run.
 - **Split by date**: the model is tested on tenders newer than anything it trained on, as in real use.
 
+## The app
+
+```
+python app/start.py
+```
+
+It opens a page, in English or Albanian, where you paste tender titles. Each one lands in its category on a board, and the app asks you about the ones the model is unsure of. It needs Python 3.9 or newer and nothing else: no packages, no internet.
+
+To stay small (8 MB instead of 1.1 GB) it uses only a TF-IDF model, rewritten in plain Python. You paste only titles, so it is trained on titles without the buyer, which did better on the validation set than the version trained with buyers. `src/export.py` trains it, writes the model files and checks them against scikit-learn: the same answer on all 1,238 test tenders. What being small costs:
+
+| On the 1,238 test tenders | Accuracy | Right category in the top three |
+|---|---|---|
+| Released blend, title and buyer | 67.5% | 88% |
+| **The app, title only** | **63.8%** | **85%** |
+
+It is at least 50% sure on 72% of them, and right on 76% of those. `python make_zip.py` builds the download. The model files are not in this repo, so run `python src/export.py` first.
+
 ## Run it
 
 ```

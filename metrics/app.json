@@ -1,0 +1,10 @@
+{
+  "model": "TF-IDF + logistic regression, titles only",
+  "test_rows": 1238,
+  "same_answer_as_original": 1.0,
+  "accuracy": 0.6381,
+  "macro_f1": 0.5594,
+  "top3_accuracy": 0.8457,
+  "sure_share": 0.7173,
+  "accuracy_when_sure": 0.7579
+}

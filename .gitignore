@@ -11,3 +11,5 @@ repro.log
 data/served.jsonl
 llm.log
 serve.log
+app/model/
+dist/
